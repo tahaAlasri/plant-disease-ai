@@ -1,0 +1,6 @@
+ultralytics
+kagglehub
+matplotlib
+seaborn
+scikit-learn
+pillow
