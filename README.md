@@ -35,8 +35,8 @@ plant_disease_ai/
 | **Image Size** | `imgsz=256` | Captures finer leaf lesion and discoloration details |
 | **Epochs / Patience** | `epochs=50`, `patience=12` | Full convergence with early stopping |
 | **Batch Size** | `batch=32` (`amp=True`) | Automatic CUDA OOM fallback to `batch=16` for T4 GPU stability |
-| **Optimizer & LR** | `optimizer="AdamW"`, `cos_lr=True` | Smooth cosine-annealed convergence |
-| **Regularization** | `dropout=0.2`, `label_smoothing=0.1` | Reduces overfitting and prevents overconfident wrong predictions |
+| **Optimizer & LR** | `optimizer="AdamW"`, `lr0=0.001`, `cos_lr=True` | Smooth cosine-annealed fine-tuning convergence |
+| **Regularization** | `dropout=0.2` | Reduces overfitting on the classification head |
 | **Augmentations** | `auto_augment="randaugment"`, `erasing=0.2`, `fliplr=0.5`, `flipud=0.2`, `degrees=15.0`, `hsv_h=0.015`, `hsv_s=0.6`, `hsv_v=0.4` | Real-world lighting, orientation, and occlusion robustness |
 
 ### Google Drive Auto-Save & Automatic Resume
@@ -110,8 +110,8 @@ plant_disease_ai/
 | **أبعاد الصورة** | `imgsz=256` | دقة أعلى لالتقاط التفاصيل الدقيقة لبقع وآفات الأوراق |
 | **عدد الدورات والتوقف المبكر** | `epochs=50`, `patience=12` | تدريب كافٍ للتقارب مع إيقاف مبكر عند ثبات الأداء |
 | **حجم الدفعة** | `batch=32` (`amp=True`) | تراجع تلقائي إلى `batch=16` عند امتلاء ذاكرة بطاقة T4 |
-| **المُحسِّن وجدولة التعلّم** | `optimizer="AdamW"`, `cos_lr=True` | تقارب أكثر استقراراً بجدولة جيب التمام (Cosine LR) |
-| **التنظيم ومنع الإفراط** | `dropout=0.2`, `label_smoothing=0.1` | الحد من فرط التخصيص (Overfitting) وتقليل التنبؤات الخاطئة مفرطة الثقة |
+| **المُحسِّن وجدولة التعلّم** | `optimizer="AdamW"`, `lr0=0.001`, `cos_lr=True` | تقارب مستقر بجدولة جيب التمام (Cosine LR) ومعدل تعلّم مناسب للضبط الدقيق |
+| **التنظيم ومنع الإفراط** | `dropout=0.2` | الحد من فرط التخصيص (Overfitting) في طبقة التصنيف |
 | **تعزيز البيانات** | `auto_augment="randaugment"`, `erasing=0.2`, `fliplr=0.5`, `flipud=0.2`, `degrees=15.0`, `hsv_h=0.015`, `hsv_s=0.6`, `hsv_v=0.4` | محاكاة ظروف التصوير الواقعية من إضاءة وزوايا وحجب جزئي |
 
 ### الحفظ التلقائي والاستكمال عبر Google Drive
