@@ -1,8 +1,8 @@
-# Plant Disease Classification (YOLO11-cls → TFLite FP16)
+# Plant Disease Classification (YOLO11l-cls → LiteRT / TFLite)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tahaAlasri/plant-disease-ai/blob/main/train_plant_disease.ipynb)
 
-A clean, ready-to-run Machine Learning training project for classifying plant leaf diseases using **Ultralytics YOLO11 (`yolo11n-cls`)** on the [PlantVillage (`emmarex/plantdisease`)](https://www.kaggle.com/datasets/emmarex/plantdisease) dataset, exporting a quantized **FP16 TFLite** model (`best_float16.tflite`) and ordered `labels.txt` archive.
+A clean, production-grade Machine Learning training project for classifying plant leaf diseases using **Ultralytics YOLO11 Large (`yolo11l-cls`)** on the [PlantVillage (`emmarex/plantdisease`)](https://www.kaggle.com/datasets/emmarex/plantdisease) dataset, exporting a **LiteRT FP32** (`.tflite`) model (`best.tflite`) and ordered `labels.txt` archive.
 
 ## Project Structure
 
@@ -29,12 +29,12 @@ plant_disease_ai/
 | **2. Download Dataset** | Downloads `emmarex/plantdisease` via `kagglehub`. |
 | **3. Inspect & Clean Data** | Auto-detects the class directory (handling nested `PlantVillage/` folders), skips corrupted/non-image files, and plots class counts. |
 | **4. Train/Val Split** | Creates a deterministic (`seed=42`), class-stratified 80/20 split in `dataset/train` and `dataset/val`. |
-| **5. Train Model** | Fine-tunes `yolo11n-cls.pt` (`imgsz=224`, `epochs=30`, `patience=10`, `batch=32`) with flips, HSV/brightness, random resized crops, and random erasing augmentations. |
+| **5. Train Model** | Fine-tunes `yolo11l-cls.pt` (`imgsz=256`, `epochs=60`, `patience=15`, `batch=32` with auto-fallback to `16`, `AdamW`, `cos_lr=True`, `dropout=0.2`) with strong real-world augmentations (`randaugment`, flips, rotation, HSV jitter, random erasing). |
 | **6. Evaluate & Visualize** | Evaluates `best.pt` (Top-1 & Top-5 accuracy), displays `results.png` and confusion matrix, and runs sanity-check predictions on 5 random validation images. |
-| **7. Export & Package** | Exports `best.pt` to FP16 TFLite, writes index-aligned `labels.txt` (`0..N-1`), packages both into `/content/export_model.zip`, and downloads/backs up to Drive. |
+| **7. Export & Package** | Exports `best.pt` to FP32 LiteRT (`format="litert"`), writes index-aligned `labels.txt` (`0..N-1`), packages `best.tflite` + `labels.txt` into `/content/export_model.zip`, and downloads/backs up to Drive. |
 
 ## Output Artifacts
 
 `export_model.zip` contains:
-- `best_float16.tflite` — FP16 TFLite classification model (`224×224` input).
+- `best.tflite` — LiteRT FP32 classification model (`256×256` input).
 - `labels.txt` — One class name per line matching the exact `model.names` index order (`0` to `N-1`).
